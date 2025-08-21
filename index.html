@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Samson - Digital Marketing Portfolio</title>
   <style>
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -53,6 +54,8 @@
       cursor: pointer;
       font-size: 16px;
       text-decoration: none;
+      transform: scale(1.05);
+      transition: all 0.3s ease;
     }
     section {
       padding: 50px 20px;
@@ -94,7 +97,24 @@
       text-decoration: none;
       font-weight: bold;
     }
+    .section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .section.visible{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
   </style>
+  <script>
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.section').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('visible');
+    });
+  });
+</script>
 </head>
 <body>
   <!-- Header -->
@@ -103,6 +123,7 @@
     <nav>
       <a href="#services">Services</a>
       <a href="#portfolio">Portfolio</a>
+      <a href="#testimonials">Prove</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -110,7 +131,7 @@
   <!-- Hero Section -->
   <section class="hero">
     <h2>Helping Brands Grow Online 🚀</h2>
-    <p>I specialize in Facebook Ads, YouTube Promotion, and Digital Strategy.</p>
+    <p>I specialize in Facebook Ads, YouTube Promotion, Music promotion, and Digital Strategy.</p>
     <a href="#contact" class="btn">Work With Me</a>
   </section>
 
@@ -132,6 +153,11 @@
         <img src="seo.jpeg" alt="SEO">
         <h3>SEO & Strategy</h3>
         <p>Rank higher on Google and build a strong digital presence.</p>
+      </div>
+      <div class="card">
+        <img src="music.png" alt="music">
+        <h3>Organic music promotion</h3>
+        <p>Get listened and exposed to the right audience.</p>
       </div>
     </div>
   </section>
@@ -155,24 +181,48 @@
         <h3>E-commerce SEO</h3>
         <p>Brought 200% more traffic with SEO optimization.</p>
       </div>
+      <div class="card">
+        <img src="project4.jpeg" alt="Music">
+        <h3>Music promotion</h3>
+        <p>Increased song streams and active monthly listeners by 100%.</p>
+      </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact">
-  <h2>Get In Touch</h2>
+  <!--Testimonials-->
+  <section id="testimonials">
+  <h2 class="section-title">Testimonials</h2>
+  <div class="services">
+    <div class="card">
+      <p>"Samson’s FB ads brought up my sales." – <a href="https://wa.me/2349066571501">William Akinloluwa Ajeibe</a></p>
+    </div>
+    <div class="card">
+      <p>"YouTube promo was fire. Views exploded!" – <a href="https://wa.me/2349038360316">Olatunji Timothy</a></p>
+    </div>
+    <div class="card">
+      <p>"Music Promotion was astonishing and topnotch my song went viral more than i expected" – <a href="https://wa.me/2347047319959">Samson Igbala Afolabi</a></p>
+    </div>
+  </div>
+</section>
 
-  <div class="contact-item">
-    <span>WhatsApp:</span>
-    <a href="https://wa.me/2349074765928" target="_blank">
+  <!-- Contact -->
+      <section id="contact">
+
+  <div class="social-icons">
+    <a href="https://wa.me/2349074765928">
       <img src="whatsapp.jpeg" alt="WhatsApp">
     </a>
-  </div>
-
-  <div class="contact-item">
-    <span>Email:</span>
     <a href="mailto:samsonafolabi644@gmail.com">
       <img src="email.png" alt="Email">
+    </a>
+    <a href="https://www.fiverr.com/s/akGXEd8">
+      <img src="fiverr.png" alt="fiverr">
+    </a>
+    <a href="https://www.facebook.com/wells.barry.2025">
+      <img src="facebook.jpeg" alt="facebook">
+    </a>
+    <a href="https://x.com/optimist2707?t=-8ovqH3EuEdaXopZVgRd6g&s=09">
+      <img src="twitter.png" alt="X">
     </a>
   </div>
 
@@ -183,42 +233,54 @@
     margin: 40px auto;
     font-family: Arial, sans-serif;
   }
+  .social-icons {
+  display: flex;         /* arrange horizontally */
+  justify-content: center; /* center them in page */
+  gap: 20px;             /* space between icons */
+  margin-top: 20px;
+}
 
-  .contact h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 28px;
-    color: #333;
-  }
+.social-icons img {
+  width: 25px;           /* adjust size */
+  height: 25px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
 
-  .contact-item {
-    display: flex;
-    align-items: center;
-    margin: 15px 0;
-  }
+.social-icons img:hover {
+  transform: scale(1.2); /* zoom effect on hover */
+}
 
-  .contact-item img {
-    width: 28px;
-    height: 28px;
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-
-  .contact-item span {
-    font-weight: bold;
-    margin-right: 10px;
-    color: #444;
-  }
- 
-  .contact-item a:hover {
-    text-decoration: underline;
-  }
 </style>
 </section>
+
+<a id="topBtn" href="#">↑</a>
+<style>
+  #topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #f59e0b;
+    padding: 10px;
+    border-radius: 50%;
+    display: none;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+  }
+  #topBtn.show { display: block; }
+</style>
+<script>
+  const btn = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 300);
+  });
+</script>
 
   <!-- Footer -->
   <footer>
     <p>&copy; 2025 Samson | Digital Marketing Portfolio</p>
   </footer>
+  
 </body>
 </html>
